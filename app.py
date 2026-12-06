@@ -16,13 +16,46 @@ st.set_page_config(
 st.title("🤖 " + APP_TITLE)
 st.write("Your simple AI assistant. Choose a task and enter your text.")
 
-# Choose what the AI should do
+# Available tasks
 task = st.selectbox(
     "Choose your task",
     ["Summarize", "Translate", "Write"]
 )
 
-# Enter text
+# Language selection for translation
+languages = [
+    "Tamil",
+    "Hindi",
+    "Telugu",
+    "Malayalam",
+    "Kannada",
+    "English",
+    "French",
+    "German",
+    "Spanish",
+    "Arabic",
+    "Chinese (Simplified)",
+    "Japanese",
+    "Korean",
+    "Portuguese",
+    "Russian",
+    "Italian",
+    "Bengali",
+    "Marathi",
+    "Gujarati",
+    "Punjabi",
+    "Urdu"
+]
+
+target_language = None
+
+if task == "Translate":
+    target_language = st.selectbox(
+        "Select the language you want to translate into",
+        languages
+    )
+
+# Text input
 user_text = st.text_area(
     "Enter your text here",
     placeholder="Type or paste your text here...",
@@ -53,8 +86,10 @@ if st.button("Go", type="primary", use_container_width=True):
 
             elif task == "Translate":
                 instruction = (
-                    "Translate the following text into Hindi. "
-                    "Keep the meaning clear and natural."
+                    f"Translate the following text into {target_language}. "
+                    "Preserve the original meaning, tone and context. "
+                    "Do not summarize or add unnecessary explanations. "
+                    "Return only the translated text."
                 )
 
             else:
